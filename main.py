@@ -47,7 +47,7 @@ async def on_message(message):
         return
     
     #1 in 100 chance of triggering
-    if random.randint(1, 10) == 1:
+    if random.randint(1, 100) == 1:
         try:
             duration = 10 * 60 #10min in secs
             await message.author.timeout(
@@ -56,7 +56,7 @@ async def on_message(message):
             )
             active_landmines -= 1
             await message.channel.send(
-                f"💣{message.author.mention} stepped on a landmine and is timed out for 10 minutes! ({active_landmines} landmine(s) remaining)"
+                f"💥{message.author.mention} stepped on a landmine and is timed out for 10 minutes! ({active_landmines} landmine(s) remaining)"
             )
         except discord.Forbidden:
             await message.channel.send("I don't have permission to timeout members!")
